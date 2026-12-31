@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lai's Lab — cikgulai.com</title>
+  <link rel="icon" type="image/png" href="/public/icon.png" />
+  <link rel="apple-touch-icon" href="/public/icon.png" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="apple-touch-icon" href="/icon.png" />
   <style>
     :root {
       --bg: #09090b; --panel: #111115; --panel-2: #18181d; --text: #f4f4f5; --muted: #a1a1aa;
@@ -139,7 +143,13 @@
   <header>
     <div class="wrap nav">
       <div class="brand">
-        <span class="logo">L</span>
+        <img
+          src="/public/icon.png"
+          alt="Lai's Lab"
+          class="logo"
+          style="object-fit:contain; padding:2px;"
+          onerror="this.style.display='none'"
+        />
         <span>Lai's Lab</span>
         <span class="mono">cikgulai.com</span>
       </div>
@@ -204,9 +214,9 @@
         <span class="footer-eyebrow" id="footerDevBy">Developed By</span>
         <div class="footer-brand">
           <img
-            src="https://i.postimg.cc/QMsy1NDF/icon.png"
+            src="/icon.png"
             alt="Lai's Lab"
-            onerror="this.style.display='none'"
+            onerror="this.onerror=null; this.src='https://i.postimg.cc/QMsy1NDF/icon.png';"
           />
           <span>Lai's Lab</span>
         </div>
@@ -304,8 +314,9 @@
       },
     };
 
+    localStorage.removeItem('laislab_lang');
     const state = {
-      lang: localStorage.getItem('laislab_lang') || 'en',
+      lang: 'en',
       theme: localStorage.getItem('laislab_theme') || 'dark',
       cat: 'all',
       view: 'showcase',
