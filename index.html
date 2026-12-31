@@ -6,8 +6,6 @@
   <title>Lai's Lab — cikgulai.com</title>
   <link rel="icon" type="image/png" href="/public/icon.png" />
   <link rel="apple-touch-icon" href="/public/icon.png" />
-  <link rel="icon" type="image/png" href="/icon.png" />
-  <link rel="apple-touch-icon" href="/icon.png" />
   <style>
     :root {
       --bg: #09090b; --panel: #111115; --panel-2: #18181d; --text: #f4f4f5; --muted: #a1a1aa;
@@ -214,9 +212,9 @@
         <span class="footer-eyebrow" id="footerDevBy">Developed By</span>
         <div class="footer-brand">
           <img
-            src="/icon.png"
+            src="/public/icon.png"
             alt="Lai's Lab"
-            onerror="this.onerror=null; this.src='https://i.postimg.cc/QMsy1NDF/icon.png';"
+            onerror="this.style.display='none'"
           />
           <span>Lai's Lab</span>
         </div>
@@ -404,7 +402,9 @@
     document.getElementById('langBar').onclick = e => {
       const l = e.target.dataset.lang;
       if (!l) return;
-      state.lang = l; localStorage.setItem('laislab_lang', l); render();
+      state.lang = l;
+      localStorage.removeItem('laislab_lang');
+      render();
     };
     document.getElementById('themeBtn').onclick = () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
